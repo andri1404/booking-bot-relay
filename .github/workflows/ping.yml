@@ -1,0 +1,10 @@
+name: ping
+"on":
+  repository_dispatch:
+    types: [ping]
+  workflow_dispatch: {}
+jobs:
+  say:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo halo-dunia
