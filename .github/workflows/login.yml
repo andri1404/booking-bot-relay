@@ -1,11 +1,15 @@
 name: booking-login
-on:
+"on":
   repository_dispatch:
     types: [booking-login]
   workflow_dispatch:
     inputs:
-      email: { description: "email", required: true }
-      chatid: { description: "chatId", required: true }
+      email:
+        description: "email"
+        required: true
+      chatid:
+        description: "chatId"
+        required: true
 jobs:
   login:
     runs-on: ubuntu-latest
@@ -13,9 +17,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install curl_cffi wafsolver requests
-      - run: python gh_login_job.py
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install curl_cffi wafsolver requests
+      - name: Run login job
+        run: python gh_login_job.py
         env:
           WORKER_URL: ${{ secrets.WORKER_URL }}
           WORKER_SECRET: ${{ secrets.WORKER_SECRET }}
